@@ -287,7 +287,7 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
   .wheel-box{width:min(54vw,34vh,236px);}
 }
 @media (max-width:362px){
-  footer .btn{font-size:11.5px;letter-spacing:-.035em;padding:0 4px;white-space:nowrap;}
+  footer .btn.line{font-size:11.5px;letter-spacing:-.035em;padding:0 4px;white-space:nowrap;}
   .qex{padding:9px 10px;}
 }
 </style>
@@ -767,6 +767,12 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
         topicsChips: topicsEl.children.length,
         lastIndex: lastIndex
       };
+    },
+    pointerKey: function () {
+      var n = TOPICS.length, seg = TAU / n;
+      var t = ((-rotation) % TAU + TAU) % TAU;
+      var i = Math.floor(t / seg) % n;
+      return TOPICS[i] ? TOPICS[i].key : null;
     },
     spin: spin,
     again: again,
