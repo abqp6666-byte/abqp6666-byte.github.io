@@ -868,6 +868,7 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
   function showVideo() {
     applyScreen("video");
     ensureVideo(false);
+    if (videoState === "ready") playOverlay.hidden = !player.paused;
   }
 
   function leaveVideo() {
