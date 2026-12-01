@@ -207,6 +207,93 @@ footer{
 footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
 #btnBlack{color:#5A4A6E;}
 
+.btn[hidden],main[hidden],.back[hidden],.play-overlay[hidden]{display:none !important;}
+
+/* ---------- back chip ---------- */
+.back{
+  position:absolute;left:9px;top:9px;z-index:5;
+  padding:5px 11px 5px 8px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,253,246,.95);
+  color:var(--purple);font-family:var(--sans);
+  font-size:11.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;
+  box-shadow:0 2px 6px rgba(120,95,60,.10);
+}
+.back:active{transform:translateY(1px);}
+
+/* ---------- main screen ---------- */
+#homeScreen{justify-content:center;gap:12px;}
+.choices{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  width:100%;max-width:400px;
+}
+.choice{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:7px;padding:16px 8px 14px;
+  border-radius:16px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#FFFDF6 0%,#FAF2DE 100%);
+  box-shadow:0 9px 18px rgba(74,56,32,.11), inset 0 1px 0 #fff;
+  cursor:pointer;color:var(--deep);font-family:var(--sans);
+  transition:transform .12s ease, box-shadow .2s ease;
+}
+.choice:active{transform:translateY(1px) scale(.985);box-shadow:0 4px 10px rgba(74,56,32,.12);}
+.choice .ico{
+  display:flex;align-items:center;justify-content:center;
+  width:50px;height:50px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#FFF9E8,#EFDBA8);
+  border:1px solid #DFC68A;
+  box-shadow:0 3px 8px rgba(160,124,50,.18), inset 0 1px 0 #fff;
+}
+.choice.video .ico{
+  background:radial-gradient(circle at 34% 28%,#F3EEFC,#D9CDEC);
+  border-color:#C7B5E1;
+  box-shadow:0 3px 8px rgba(90,70,130,.16), inset 0 1px 0 #fff;
+}
+.choice .ico svg{width:25px;height:25px;display:block;}
+.choice .ct{
+  font-family:var(--serif);font-size:clamp(15px,4.2vw,17.5px);font-weight:900;
+  letter-spacing:-.02em;color:var(--purple);line-height:1.2;text-align:center;
+}
+.choice .cs{
+  font-size:clamp(9.6px,2.75vw,11px);font-weight:700;color:var(--muted);
+  letter-spacing:-.02em;line-height:1.45;text-align:center;word-break:keep-all;
+}
+.choice .go{margin-top:1px;font-size:10px;font-weight:900;color:var(--gold-deep);letter-spacing:.04em;}
+.choice.video .go{color:#5A4880;}
+
+/* ---------- video screen ---------- */
+#videoScreen{justify-content:center;gap:9px;}
+.video-wrap{
+  position:relative;width:100%;max-width:420px;
+  aspect-ratio:16/9;background:#120E18;
+  border:1px solid var(--gold-light);border-radius:14px;overflow:hidden;
+  box-shadow:0 12px 24px rgba(30,20,10,.26);
+}
+#player{display:block;width:100%;height:100%;background:#000;object-fit:contain;}
+.play-overlay{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  border:0;background:rgba(22,16,30,.46);color:#FFF6E2;
+  font-family:var(--serif);font-size:14px;font-weight:900;letter-spacing:.02em;
+  cursor:pointer;
+}
+.play-overlay .pcirc{
+  display:flex;align-items:center;justify-content:center;
+  width:56px;height:56px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#F8EAC2,#CDA94F);
+  border:1px solid #8E6B22;
+  box-shadow:0 7px 16px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.play-overlay .pcirc svg{width:22px;height:22px;margin-left:3px;fill:#3F2F66;}
+.video-note{
+  margin:0;min-height:1.2em;font-size:clamp(10.5px,3vw,12px);font-weight:700;
+  color:var(--muted);text-align:center;letter-spacing:-.01em;
+}
+.video-cap{
+  margin:0;font-family:var(--serif);font-size:clamp(11.5px,3.2vw,13px);
+  font-weight:800;color:var(--gold-deep);letter-spacing:-.01em;text-align:center;
+}
+
 /* ---------- modal ---------- */
 .modal{
   position:fixed;inset:0;z-index:10000;
@@ -276,6 +363,17 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
 }
 @media (max-width:362px){
   footer .btn.line{font-size:11.5px;letter-spacing:-.035em;padding:0 4px;white-space:nowrap;}
+  .choice{padding:13px 5px 11px;gap:6px;}
+}
+@media (max-height:680px){
+  .choice{padding:12px 6px 10px;gap:6px;}
+  .choice .ico{width:42px;height:42px;}
+  .choice .ico svg{width:21px;height:21px;}
+  .video-cap{display:none;}
+}
+@media (max-height:560px){
+  .choice .go{display:none;}
+  #homeScreen{gap:8px;}
 }
 </style>
 </head>
@@ -283,6 +381,7 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
 
 <div class="stage">
   <div class="sheet">
+    <button class="back" id="btnBack" type="button" aria-label="메인 화면으로 돌아가기" hidden>‹ 메인</button>
     <header>
       <svg class="wreath" viewBox="0 0 100 100" aria-hidden="true">
         <g fill="none" stroke="#B08A3C" stroke-width="1.5" stroke-linecap="round">
@@ -310,10 +409,55 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
         </g>
       </svg>
       <p class="eyebrow">좌담회 행복대화</p>
-      <h1>나의 <em>2026</em> 베스트!</h1>
-      <p class="sub">다섯가지 주제 중 한가지를 골라 이야기해보세요.<br><b>올해의 주인공은 바로 나!</b></p>
+      <h1 id="pageTitle">오늘의 <em>행복대화</em></h1>
+      <p class="sub" id="pageSub">영상 강의와 행복대화 룰렛,<br>편한 순서로 시작해보세요.</p>
       <div class="divider"><span>✦</span></div>
     </header>
+
+    <!-- 메인 -->
+    <main id="homeScreen">
+      <div class="choices">
+        <button class="choice video" id="btnGoVideo" type="button">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2.6" y="4.8" width="18.8" height="14.4" rx="3.2" fill="none" stroke="#6E5B98" stroke-width="1.6"/>
+              <path d="M10 8.6v6.8l6-3.4z" fill="#4B3A72"/>
+            </svg>
+          </span>
+          <span class="ct">영상 보기</span>
+          <span class="cs">방편품 자아게<br>강의 제10편</span>
+          <span class="go">시청하기 ›</span>
+        </button>
+        <button class="choice wheel" id="btnGoWheel" type="button">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.1" fill="none" stroke="#B08A3C" stroke-width="1.6"/>
+              <path d="M12 2.9v18.2M2.9 12h18.2M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" stroke="#C79A45" stroke-width="1" opacity=".8"/>
+              <circle cx="12" cy="12" r="3.1" fill="#C79A45"/>
+            </svg>
+          </span>
+          <span class="ct">행복대화 룰렛</span>
+          <span class="cs">나의 2026<br>베스트!</span>
+          <span class="go">돌리기 ›</span>
+        </button>
+      </div>
+      <p class="hint">두 가지 중 하나를 골라 시작해보세요</p>
+    </main>
+
+    <!-- 영상 -->
+    <main id="videoScreen" hidden>
+      <div class="video-wrap">
+        <video id="player" playsinline webkit-playsinline controls preload="metadata"></video>
+        <button class="play-overlay" id="playOverlay" type="button" aria-label="영상 재생">
+          <span class="pcirc">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19.5 12z"/></svg>
+          </span>
+          <span>영상 재생</span>
+        </button>
+      </div>
+      <p class="video-note" id="videoNote" hidden></p>
+      <p class="video-cap">방편품 자아게 강의 · 제10편</p>
+    </main>
 
     <!-- 룰렛 -->
     <main id="wheelScreen">
@@ -341,6 +485,7 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
 
     <footer>
       <button class="btn line" id="btnClosing" type="button">행복대화를 마무리하며</button>
+      <button class="btn line" id="btnHomeF" type="button" hidden>메인으로</button>
       <button class="btn line" id="btnBlack" type="button">화면 가리기</button>
     </footer>
   </div>
@@ -384,6 +529,7 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
 <!-- 화면 가리기 -->
 <div id="blackout" role="button" tabindex="0" aria-label="화면 가리기 해제" hidden></div>
 
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
 <script>
 (function () {
   "use strict";
@@ -411,6 +557,17 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
   var topicsEl = document.getElementById("topics");
   var wheelScreen = document.getElementById("wheelScreen");
   var qScreen = document.getElementById("qScreen");
+  var homeScreen = document.getElementById("homeScreen");
+  var videoScreen = document.getElementById("videoScreen");
+  var pageTitle = document.getElementById("pageTitle");
+  var pageSub = document.getElementById("pageSub");
+  var btnBack = document.getElementById("btnBack");
+  var btnHomeF = document.getElementById("btnHomeF");
+  var btnGoVideo = document.getElementById("btnGoVideo");
+  var btnGoWheel = document.getElementById("btnGoWheel");
+  var player = document.getElementById("player");
+  var playOverlay = document.getElementById("playOverlay");
+  var videoNote = document.getElementById("videoNote");
   var qcard = document.getElementById("qcard");
   var qcat = document.getElementById("qcat");
   var qtext = document.getElementById("qtext");
@@ -586,11 +743,141 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
   }
 
   /* ---------- screens ---------- */
+  var screen = "home";
+  var HEADS = {
+    home: { t: "오늘의 <em>행복대화</em>", s: "영상 강의와 행복대화 룰렛,<br>편한 순서로 시작해보세요." },
+    video: { t: "방편품 <em>자아게</em> 강의", s: "제10편 · 이 화면에서 바로 재생됩니다." },
+    wheel: { t: "나의 <em>2026</em> 베스트!", s: "다섯가지 주제 중 한가지를 골라 이야기해보세요.<br><b>올해의 주인공은 바로 나!</b>" },
+    question: { t: "나의 <em>2026</em> 베스트!", s: "<b>올해의 주인공은 바로 나!</b><br>마음껏 이야기해보세요." }
+  };
+
+  function applyScreen(name) {
+    screen = name;
+    var h = HEADS[name] || HEADS.home;
+    pageTitle.innerHTML = h.t;
+    pageSub.innerHTML = h.s;
+    homeScreen.hidden = name !== "home";
+    videoScreen.hidden = name !== "video";
+    wheelScreen.hidden = name !== "wheel";
+    qScreen.hidden = name !== "question";
+    var inTalk = (name === "wheel" || name === "question");
+    btnBack.hidden = !inTalk;
+    btnClosing.hidden = !inTalk;
+    btnHomeF.hidden = name !== "video";
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- video (HLS) ---------- */
+  var HLS_SRC = "https://viheztkp7855.edge.naverncp.com/hls/wAHxuWmFD32ry59O0j-gRA__/STUDY/04_79_20261125.mp4/index.m3u8";
+  var hls = null;
+  var videoState = "idle";   /* idle | loading | ready | failed */
+  var wantPlay = false;
+  var netRetry = 0, medRetry = 0;
+
+  function setNote(text) {
+    videoNote.textContent = text || "";
+    videoNote.hidden = !text;
+  }
+
+  function failVideo(msg) {
+    videoState = "failed";
+    wantPlay = false;
+    setNote(msg);
+    if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
+  }
+
+  function onHlsError(evt, data) {
+    if (!data || !data.fatal) return;
+    var T = window.Hls.ErrorTypes;
+    if (data.type === T.NETWORK_ERROR && netRetry < 2) {
+      netRetry++;
+      setNote("영상을 다시 불러오는 중…");
+      try { hls.startLoad(); } catch (e) {}
+      return;
+    }
+    if (data.type === T.MEDIA_ERROR && medRetry < 2) {
+      medRetry++;
+      try { hls.recoverMediaError(); } catch (e) {}
+      return;
+    }
+    failVideo("영상을 재생하지 못했어요. 잠시 뒤 다시 눌러 주세요.");
+  }
+
+  function ensureVideo(force) {
+    if (force && hls) { try { hls.destroy(); } catch (e) {} hls = null; }
+    if (!force && (videoState === "loading" || videoState === "ready")) return;
+    videoState = "loading";
+    netRetry = 0;
+    medRetry = 0;
+    setNote("영상을 불러오는 중…");
+
+    if (force) {
+      try { player.removeAttribute("src"); player.load(); } catch (e) {}
+    }
+
+    if (player.canPlayType && player.canPlayType("application/vnd.apple.mpegurl")) {
+      player.src = HLS_SRC;
+      player.load();
+      videoState = "ready";
+      setNote("");
+      return;
+    }
+
+    if (window.Hls && window.Hls.isSupported()) {
+      hls = new window.Hls({ enableWorker: true, backBufferLength: 60 });
+      hls.on(window.Hls.Events.MANIFEST_PARSED, function () {
+        videoState = "ready";
+        setNote("");
+        kick();
+      });
+      hls.on(window.Hls.Events.ERROR, onHlsError);
+      hls.loadSource(HLS_SRC);
+      hls.attachMedia(player);
+      return;
+    }
+
+    failVideo("이 브라우저에서는 이 영상을 재생할 수 없어요.");
+  }
+
+  function kick() {
+    if (!wantPlay || videoState !== "ready") return;
+    var p = player.play();
+    if (p && p.catch) {
+      p.catch(function () { setNote("재생 버튼을 눌러 영상을 시작해 주세요."); });
+    }
+  }
+
+  function playVideo() {
+    wantPlay = true;
+    playOverlay.hidden = true;
+    ensureVideo(videoState === "failed");
+    kick();
+  }
+
+  function showVideo() {
+    applyScreen("video");
+    ensureVideo(false);
+  }
+
+  function leaveVideo() {
+    try { player.pause(); } catch (e) {}
+  }
+
+  player.addEventListener("playing", function () {
+    playOverlay.hidden = true;
+    setNote("");
+  });
+  player.addEventListener("ended", function () {
+    wantPlay = false;
+    playOverlay.hidden = false;
+  });
+  player.addEventListener("error", function () {
+    if (!hls && videoState === "ready") failVideo("영상을 재생하지 못했어요. 다시 시도해 주세요.");
+  });
+
   function showWheel() {
     onQuestion = false;
-    window.scrollTo(0, 0);
-    qScreen.hidden = true;
-    wheelScreen.hidden = false;
+    applyScreen("wheel");
     current = null;
     renderTopics();
     requestAnimationFrame(function () { fit(); draw(); });
@@ -605,9 +892,18 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
     qcard.classList.add("settle");
     current = item;
     renderTopics();
-    wheelScreen.hidden = true;
-    qScreen.hidden = false;
-    window.scrollTo(0, 0);
+    applyScreen("question");
+  }
+
+  function goHome() {
+    spinToken++;
+    clearTimers();
+    spinning = false;
+    resetSpinButton();
+    if (screen === "video") leaveVideo();
+    onQuestion = false;
+    current = null;
+    applyScreen("home");
   }
 
   /* ---------- spin ---------- */
@@ -692,6 +988,7 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
 
   /* ---------- blackout ---------- */
   function hideScreen() {
+    if (screen === "video") leaveVideo();
     blackout.hidden = false;
   }
   function restoreScreen() {
@@ -699,6 +996,11 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
   }
 
   /* ---------- events ---------- */
+  btnGoVideo.addEventListener("click", showVideo);
+  btnGoWheel.addEventListener("click", showWheel);
+  btnBack.addEventListener("click", goHome);
+  btnHomeF.addEventListener("click", goHome);
+  playOverlay.addEventListener("click", function (e) { e.preventDefault(); playVideo(); });
   btnSpin.addEventListener("click", spin);
   btnAgain.addEventListener("click", again);
   btnClosing.addEventListener("click", openModal);
@@ -748,12 +1050,30 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
     },
     spin: spin,
     again: again,
+    home: goHome,
+    toVideo: showVideo,
+    toWheel: showWheel,
+    play: playVideo,
+    screen: function () { return screen; },
+    videoState: function () {
+      return {
+        state: videoState,
+        usingHlsJs: !!hls,
+        paused: player.paused,
+        currentTime: Math.round(player.currentTime * 10) / 10,
+        duration: isFinite(player.duration) ? Math.round(player.duration) : null,
+        readyState: player.readyState,
+        mediaError: player.error ? player.error.code : null,
+        note: videoNote.hidden ? "" : videoNote.textContent
+      };
+    },
     openClosing: openModal,
     closeClosing: closeModal,
     hideScreen: hideScreen,
     restoreScreen: restoreScreen
   };
 
+  applyScreen("home");
   renderTopics();
   fit();
   setTimeout(fit, 80);
