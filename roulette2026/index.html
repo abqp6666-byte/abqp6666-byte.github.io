@@ -195,19 +195,7 @@ canvas.pop{animation:pop .55s cubic-bezier(.2,1.2,.35,1);}
   font-size:clamp(17px,4.9vw,21px);font-weight:900;line-height:1.55;
   letter-spacing:-.02em;color:var(--deep);word-break:keep-all;
 }
-.qex{
-  margin:12px 0 0;position:relative;
-  padding:10px 12px;border-radius:12px;
-  background:rgba(248,241,224,.85);
-  border:1px solid rgba(176,138,60,.18);
-  font-size:clamp(12px,3.35vw,13.5px);font-weight:600;line-height:1.6;
-  color:#6B5C46;letter-spacing:-.01em;word-break:keep-all;text-align:left;
-}
-.qex .lab{
-  display:inline-block;margin-right:6px;padding:1px 7px;border-radius:5px;
-  background:#E9D7A8;color:#6B4E14;font-size:10.5px;font-weight:900;vertical-align:1px;
-}
-.qcard.rolling .qcat,.qcard.rolling .qtext,.qcard.rolling .qex{opacity:.45;}
+.qcard.rolling .qcat,.qcard.rolling .qtext{opacity:.45;}
 .qcard.settle{animation:settle .45s cubic-bezier(.2,1.2,.35,1);}
 @keyframes settle{0%{transform:scale(.955);opacity:.5}65%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}
 
@@ -288,7 +276,6 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
 }
 @media (max-width:362px){
   footer .btn.line{font-size:11.5px;letter-spacing:-.035em;padding:0 4px;white-space:nowrap;}
-  .qex{padding:9px 10px;}
 }
 </style>
 </head>
@@ -348,7 +335,6 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
           <span class="qcat" id="qcat">올해의 명장면</span>
         </div>
         <p class="qtext" id="qtext">가장 기억에 남는 순간은 언제였나요?</p>
-        <p class="qex" id="qex"></p>
       </div>
       <button class="btn" id="btnAgain" type="button">다시 돌리기</button>
     </main>
@@ -408,20 +394,15 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
   /* 다섯 주제 — 뽑혀도 사라지지 않고 계속 남는다 */
   var TOPICS = [
     { key: "명장면", cat: "올해의 명장면", color: "#4A3A76",
-      q: "가장 기억에 남는 순간은 언제였나요?",
-      ex: "엄마와 함께 떠난 여행을 잊지 못할 거예요." },
+      q: "가장 기억에 남는 순간은 언제였나요?" },
     { key: "명대사", cat: "올해의 명대사", color: "#A8802F",
-      q: "가장 힘이 되었던 격려의 한마디 혹은 스피치가 무엇인가요?",
-      ex: "걱정 마세요. 모두가 같이 기원하고 있어요!" },
+      q: "가장 힘이 되었던 격려의 한마디 혹은 스피치가 무엇인가요?" },
     { key: "명콤비", cat: "올해의 명콤비", color: "#8C5A72",
-      q: "나의 성장에 가장 큰 도움을 준 사람은 누구인가요?",
-      ex: "이직한 회사의 상사 덕분에 새로운 분야를 공부할 수 있었어요." },
+      q: "나의 성장에 가장 큰 도움을 준 사람은 누구인가요?" },
     { key: "명품", cat: "올해의 명품", color: "#3F6B63",
-      q: "나에게 가장 소중했던 물건, 선물은 무엇인가요?",
-      ex: "매달 연찬에 도전했던 <법련>이 가장 소중해요!" },
+      q: "나에게 가장 소중했던 물건, 선물은 무엇인가요?" },
     { key: "신·행·학", cat: "올해의 신·행·학", color: "#54648F",
-      q: "올해 가장 뿌듯했던 신심 도전은 무엇인가요?",
-      ex: "나의 청년을 위해 매일 기원했어요." }
+      q: "올해 가장 뿌듯했던 신심 도전은 무엇인가요?" }
   ];
 
   var canvas = document.getElementById("wheel");
@@ -433,7 +414,6 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
   var qcard = document.getElementById("qcard");
   var qcat = document.getElementById("qcat");
   var qtext = document.getElementById("qtext");
-  var qex = document.getElementById("qex");
   var btnSpin = document.getElementById("btnSpin");
   var btnAgain = document.getElementById("btnAgain");
   var btnClosing = document.getElementById("btnClosing");
@@ -620,12 +600,6 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
     onQuestion = true;
     qcat.textContent = item.cat;
     qtext.textContent = item.q;
-    qex.textContent = "";
-    var lab = document.createElement("span");
-    lab.className = "lab";
-    lab.textContent = "예시";
-    qex.appendChild(lab);
-    qex.appendChild(document.createTextNode(" “" + item.ex + "”"));
     qcard.classList.remove("rolling", "settle");
     void qcard.offsetWidth;
     qcard.classList.add("settle");
@@ -748,7 +722,7 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
   window.__happyTalk = {
     topics: function () {
       return TOPICS.map(function (t) {
-        return { cat: t.cat, q: t.q, ex: t.ex, color: t.color };
+        return { cat: t.cat, q: t.q, color: t.color };
       });
     },
     count: function () { return TOPICS.length; },
@@ -758,9 +732,7 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
         spinning: spinning,
         current: current ? current.cat : null,
         question: current ? current.q : null,
-        example: current ? current.ex : null,
         questionText: onQuestion ? qtext.textContent : null,
-        exampleText: onQuestion ? qex.textContent : null,
         modalOpen: !modal.hidden,
         blackout: !blackout.hidden,
         bodyBg: getComputedStyle(blackout).backgroundColor,
