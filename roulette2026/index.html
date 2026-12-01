@@ -560,6 +560,42 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
     draw();
   }
 
+  /* ---------- label layout: 원판 조각 안에 맞추기 ---------- */
+  var _layCache = null, _layKey = "";
+  function twoLines(label) {
+    var p = label.split(" ");
+    if (p.length !== 2 || p[0].length < 2 || p[1].length < 2) return null;
+    return p;
+  }
+  function fitSize(lines, base, d, limitR) {
+    for (var sz = Math.floor(base); sz >= 9; sz--) {
+      ctx.font = "700 " + sz + "px " + FONT;
+      var mw = 0;
+      for (var k = 0; k < lines.length; k++) mw = Math.max(mw, ctx.measureText(lines[k]).width);
+      var h = lines.length * sz * 1.14;
+      var half = Math.sqrt(Math.max(0, limitR * limitR - (h / 2) * (h / 2)));
+      if (mw <= 2 * (half - d)) return { lines: lines, size: sz, w: mw, h: h };
+    }
+    return null;
+  }
+  function layoutLabels(Rs, base) {
+    var key = Math.round(S) + "|" + TOPICS.length + "|" + TOPICS[0].key;
+    if (_layCache && _layKey === key) return _layCache;
+    var d = Rs * 0.63, limitR = Rs * 0.97, out = [];
+    for (var i = 0; i < TOPICS.length; i++) {
+      var label = TOPICS[i].key;
+      var one = fitSize([label], base, d, limitR);
+      var two = twoLines(label);
+      var twoFit = two ? fitSize(two, base, d, limitR) : null;
+      var pick = one;
+      if (twoFit && (!one || twoFit.size > one.size)) pick = twoFit;
+      if (!pick) pick = { lines: [label], size: 9, w: 0, h: 9 * 1.14 };
+      out.push(pick);
+    }
+    _layCache = out; _layKey = key;
+    return out;
+  }
+
   /* ---------- draw ---------- */
   function draw() {
     if (!S) return;
@@ -616,29 +652,26 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
     ctx.fillStyle = sheen;
     ctx.fill();
 
-    /* labels */
+    /* labels — 조각 안에 들어가도록 자동 축소, 길면 두 줄 */
     var fs = Math.max(11, Math.min(Rs * 0.19, S * 0.075));
+    var lays = layoutLabels(Rs, fs);
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     for (var j = 0; j < n; j++) {
-      var label = TOPICS[j].key;
-      var size = fs;
-      ctx.font = "700 " + size + "px " + FONT;
-      var tw = ctx.measureText(label).width;
-      var maxW = Rs * seg * 0.92;
-      if (tw > maxW) {
-        size = Math.max(9, Math.floor(size * maxW / tw));
-        ctx.font = "700 " + size + "px " + FONT;
-      }
+      var lay = lays[j];
       var mid = -Math.PI / 2 + seg * (j + 0.5) + rotation;
       var lx = CX + Math.cos(mid) * Rs * 0.63;
       var ly = CY + Math.sin(mid) * Rs * 0.63;
+      var lh = lay.size * 1.14;
       ctx.save();
       ctx.shadowColor = "rgba(20,10,30,.28)";
       ctx.shadowBlur = Math.max(1.5, R * 0.016);
       ctx.shadowOffsetY = 1;
       ctx.fillStyle = "#FFFBF0";
-      ctx.fillText(label, lx, ly);
+      ctx.font = "700 " + lay.size + "px " + FONT;
+      for (var k = 0; k < lay.lines.length; k++) {
+        ctx.fillText(lay.lines[k], lx, ly + (k - (lay.lines.length - 1) / 2) * lh);
+      }
       ctx.restore();
     }
 
