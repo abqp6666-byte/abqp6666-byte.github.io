@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#FBF5E7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>좌담회 행복대화 · 나의 2026 베스트!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FBF5E7;
+  --paper:#FFFDF7;
+  --deep:#33254F;
+  --purple:#4B3A72;
+  --purple-soft:#6E5B98;
+  --gold:#B08A3C;
+  --gold-deep:#8E6B22;
+  --gold-light:#E8CF93;
+  --line:#E4D6B4;
+  --muted:#8C7C64;
+  --serif:"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo",serif;
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  min-height:100vh;min-height:100dvh;
+  font-family:var(--sans);
+  color:var(--deep);
+  background:
+    radial-gradient(120% 60% at 50% -12%, #FFFDF6 0%, rgba(255,253,246,0) 60%),
+    radial-gradient(90% 50% at 100% 100%, #F3E4C4 0%, rgba(243,228,196,0) 62%),
+    linear-gradient(180deg,#FCF7EA 0%, #F7EFDC 55%, #F4E9D1 100%);
+  -webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none;
+  overscroll-behavior:none;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(176,138,60,.10) 1px, transparent 1px);
+  background-size:22px 22px;
+  opacity:.55;
+}
+
+.stage{
+  position:relative;z-index:1;
+  min-height:100vh;min-height:100dvh;
+  display:flex;align-items:center;justify-content:center;
+  padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));
+}
+.sheet{
+  position:relative;width:100%;max-width:460px;
+  background:linear-gradient(180deg,var(--paper) 0%, #FFFCF2 62%, #FDF7E7 100%);
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:0 18px 40px rgba(74,56,32,.13), 0 2px 0 rgba(255,255,255,.9) inset;
+  padding:16px 14px 12px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.sheet::before{
+  content:"";position:absolute;inset:6px;border-radius:15px;
+  border:1px solid rgba(176,138,60,.30);pointer-events:none;
+}
+.sheet::after{
+  content:"";position:absolute;inset:10px;border-radius:11px;
+  border:1px dashed rgba(176,138,60,.18);pointer-events:none;
+}
+
+/* ---------- header ---------- */
+header{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;}
+.wreath{width:46px;height:46px;margin-bottom:-2px;}
+.eyebrow{
+  margin:0;font-family:var(--serif);font-size:11.5px;font-weight:700;
+  letter-spacing:.34em;color:var(--gold-deep);text-indent:.34em;
+}
+h1{
+  margin:2px 0 0;font-family:var(--serif);
+  font-size:clamp(23px,6.6vw,30px);font-weight:900;letter-spacing:-.02em;
+  color:var(--deep);line-height:1.24;
+}
+h1 em{font-style:normal;color:var(--purple);position:relative;}
+h1 em::after{
+  content:"";position:absolute;left:-2px;right:-2px;bottom:-1px;height:6px;
+  background:linear-gradient(90deg,rgba(232,207,147,0),rgba(232,207,147,.85),rgba(232,207,147,0));
+  border-radius:3px;z-index:-1;
+}
+.sub{
+  margin:5px 0 0;font-size:clamp(10.8px,3.05vw,12.5px);font-weight:700;
+  color:var(--muted);line-height:1.55;letter-spacing:-.01em;word-break:keep-all;
+}
+.sub b{color:var(--purple);font-weight:800;}
+.divider{
+  position:relative;display:flex;align-items:center;gap:8px;width:100%;margin:2px 0 0;
+}
+.divider::before,.divider::after{
+  content:"";flex:1 1 auto;height:1px;
+  background:linear-gradient(90deg,rgba(176,138,60,0),rgba(176,138,60,.45),rgba(176,138,60,0));
+}
+.divider span{font-size:9px;color:var(--gold);line-height:1;}
+
+/* ---------- wheel ---------- */
+main{display:flex;flex-direction:column;align-items:center;gap:9px;flex:1 1 auto;min-height:0;}
+main[hidden]{display:none;}
+.wheel-box{
+  position:relative;flex:0 0 auto;
+  width:min(74vw,36vh,300px);aspect-ratio:1/1;
+  display:flex;align-items:center;justify-content:center;
+  filter:drop-shadow(0 10px 18px rgba(74,56,32,.16));
+}
+canvas{display:block;width:100%;height:100%;border-radius:50%;}
+canvas.pop{animation:pop .55s cubic-bezier(.2,1.2,.35,1);}
+@keyframes pop{0%{transform:scale(1)}38%{transform:scale(1.045)}100%{transform:scale(1)}}
+.hint{
+  margin:0;min-height:1.35em;text-align:center;
+  font-size:clamp(11.5px,3.2vw,13px);font-weight:700;color:var(--muted);
+  letter-spacing:-.01em;padding:0 4px;
+}
+.hint.win{color:var(--gold-deep);font-weight:800;}
+
+/* ---------- buttons ---------- */
+.btn{
+  position:relative;z-index:1;
+  width:100%;max-width:340px;min-height:52px;
+  border-radius:14px;border:1px solid var(--gold-light);
+  background:linear-gradient(180deg,#5B4886 0%,#3F2F66 100%);
+  color:#FFF8E6;font-family:var(--serif);
+  font-size:clamp(15.5px,4.4vw,18px);font-weight:900;letter-spacing:.02em;
+  cursor:pointer;box-shadow:0 8px 16px rgba(63,47,102,.26), inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .12s ease, box-shadow .2s ease, opacity .2s ease;
+}
+.btn:active{transform:translateY(1px) scale(.99);box-shadow:0 4px 9px rgba(63,47,102,.24);}
+.btn:disabled{opacity:.55;}
+.btn.gold{
+  background:linear-gradient(180deg,#EED9A6 0%,#DFC079 100%);
+  color:#4A3312;border-color:#C9A64F;
+  box-shadow:0 6px 14px rgba(160,124,50,.22), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.btn.line{
+  background:linear-gradient(180deg,#FFFDF6,#FAF3E2);
+  color:var(--purple);border:1px solid var(--line);
+  box-shadow:0 3px 8px rgba(120,95,60,.08);
+  font-family:var(--sans);font-size:clamp(12.5px,3.5vw,14px);font-weight:800;
+  min-height:44px;letter-spacing:-.01em;
+}
+
+/* ---------- topics ---------- */
+.topics{
+  list-style:none;margin:1px 0 0;padding:0;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:5px 6px;
+  width:100%;
+}
+.topics li{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 9px 3px 7px;border-radius:999px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(176,138,60,.26);
+  font-size:clamp(10px,2.85vw,11.5px);font-weight:800;color:var(--purple);
+  letter-spacing:-.02em;transition:all .25s ease;
+}
+.topics li i{width:6px;height:6px;border-radius:50%;display:block;flex:0 0 auto;background:var(--dot,#4B3A72);}
+.topics li.on{background:linear-gradient(180deg,#FFF7E0,#F7E6BC);border-color:var(--gold);color:var(--gold-deep);box-shadow:0 2px 6px rgba(176,138,60,.22);}
+
+/* ---------- question card ---------- */
+#qScreen{gap:10px;justify-content:center;}
+.qcard{
+  position:relative;width:100%;max-width:380px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#FFFBEF 100%);
+  border:1px solid var(--line);border-radius:18px;
+  padding:16px 15px 18px;text-align:center;
+  box-shadow:0 10px 22px rgba(74,56,32,.09), inset 0 1px 0 #fff;
+}
+.qcard::before{
+  content:"";position:absolute;inset:5px;border-radius:13px;
+  border:1px dashed rgba(176,138,60,.28);pointer-events:none;
+}
+.qtop{display:flex;flex-direction:column;align-items:center;gap:7px;}
+.trophy{width:30px;height:30px;}
+.drawn{
+  font-size:10.5px;font-weight:800;letter-spacing:.18em;color:var(--gold-deep);
+  text-indent:.18em;text-transform:uppercase;
+}
+.qcat{
+  display:inline-block;padding:5px 15px 4px;border-radius:999px;
+  background:linear-gradient(180deg,#F6E2AE,#E4C377);
+  color:#4A3312;font-family:var(--serif);
+  font-size:clamp(13px,3.8vw,15.5px);font-weight:900;letter-spacing:-.01em;
+  box-shadow:0 3px 7px rgba(170,132,52,.22);
+}
+.qtext{
+  margin:13px 0 0;position:relative;
+  font-family:var(--serif);
+  font-size:clamp(17px,4.9vw,21px);font-weight:900;line-height:1.55;
+  letter-spacing:-.02em;color:var(--deep);word-break:keep-all;
+}
+.qex{
+  margin:12px 0 0;position:relative;
+  padding:10px 12px;border-radius:12px;
+  background:rgba(248,241,224,.85);
+  border:1px solid rgba(176,138,60,.18);
+  font-size:clamp(12px,3.35vw,13.5px);font-weight:600;line-height:1.6;
+  color:#6B5C46;letter-spacing:-.01em;word-break:keep-all;text-align:left;
+}
+.qex .lab{
+  display:inline-block;margin-right:6px;padding:1px 7px;border-radius:5px;
+  background:#E9D7A8;color:#6B4E14;font-size:10.5px;font-weight:900;vertical-align:1px;
+}
+.qcard.rolling .qcat,.qcard.rolling .qtext,.qcard.rolling .qex{opacity:.45;}
+.qcard.settle{animation:settle .45s cubic-bezier(.2,1.2,.35,1);}
+@keyframes settle{0%{transform:scale(.955);opacity:.5}65%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}
+
+/* ---------- footer ---------- */
+footer{
+  display:flex;gap:8px;width:100%;flex:0 0 auto;
+  padding-top:2px;
+}
+footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
+#btnBlack{color:#5A4A6E;}
+
+/* ---------- modal ---------- */
+.modal{
+  position:fixed;inset:0;z-index:10000;
+  display:flex;align-items:center;justify-content:center;
+  padding:18px;
+  background:rgba(38,28,18,.52);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  animation:fadeIn .22s ease;
+}
+.modal[hidden]{display:none;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-card{
+  position:relative;width:100%;max-width:400px;
+  max-height:86vh;overflow:auto;
+  background:linear-gradient(180deg,#FFFDF6 0%,#FBF3DF 100%);
+  border:1px solid var(--gold-light);border-radius:20px;
+  padding:22px 20px 18px;text-align:center;
+  box-shadow:0 22px 50px rgba(30,20,10,.35);
+  animation:rise .26s cubic-bezier(.2,1.1,.35,1);
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.modal-card::before{
+  content:"";position:absolute;inset:7px;border-radius:14px;
+  border:1px dashed rgba(176,138,60,.32);pointer-events:none;
+}
+.modal-card .wreath{width:40px;height:40px;margin:0 auto 4px;}
+.modal-title{
+  margin:0;font-family:var(--serif);
+  font-size:clamp(17px,4.8vw,20px);font-weight:900;color:var(--purple);letter-spacing:-.01em;
+}
+.modal-body{
+  margin:12px 0 0;font-size:clamp(13px,3.6vw,14.5px);line-height:1.85;
+  color:#4A3D30;font-weight:600;letter-spacing:-.01em;
+  word-break:keep-all;text-align:center;position:relative;
+}
+.badge{
+  display:inline-block;margin-top:14px;padding:3px 10px;border-radius:6px;
+  background:linear-gradient(180deg,#F2DFAC,#E1BE71);color:#5C3F10;
+  font-size:11.5px;font-weight:900;letter-spacing:.04em;
+  border:1px solid rgba(140,105,30,.35);
+}
+.modal-close{
+  margin-top:16px;width:100%;min-height:44px;border-radius:12px;
+  border:1px solid var(--line);background:#FFFDF7;color:var(--purple);
+  font-family:var(--sans);font-size:14px;font-weight:800;cursor:pointer;
+  box-shadow:0 3px 8px rgba(120,95,60,.08);
+}
+.modal-close:active{transform:translateY(1px);}
+
+/* ---------- blackout ---------- */
+#blackout{
+  position:fixed;inset:0;z-index:9999;
+  background:#000000;
+  cursor:pointer;
+}
+#blackout[hidden]{display:none;}
+
+@media (max-height:680px){
+  .wreath{width:36px;height:36px;}
+  .sub{display:none;}
+  .wheel-box{width:min(66vw,33vh,260px);}
+  .sheet{padding:12px 12px 10px;gap:8px;}
+}
+@media (max-height:560px){
+  .topics{display:none;}
+  .wheel-box{width:min(52vw,34vh,230px);}
+}
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="sheet">
+    <header>
+      <svg class="wreath" viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="none" stroke="#B08A3C" stroke-width="1.5" stroke-linecap="round">
+          <path d="M50 90C31 88 17 73 15 53c-1.5-10 .5-19 5-27"/>
+          <path d="M50 90c19-2 33-17 35-37 1.5-10-.5-19-5-27"/>
+        </g>
+        <g fill="#C79A45">
+          <ellipse cx="43" cy="86" rx="4.6" ry="2" transform="rotate(-22 43 86)"/>
+          <ellipse cx="35" cy="80" rx="4.4" ry="2" transform="rotate(-40 35 80)"/>
+          <ellipse cx="28" cy="72" rx="4.4" ry="2" transform="rotate(-58 28 72)"/>
+          <ellipse cx="22" cy="62" rx="4.3" ry="2" transform="rotate(-72 22 62)"/>
+          <ellipse cx="18" cy="51" rx="4.2" ry="2" transform="rotate(-84 18 51)"/>
+          <ellipse cx="17" cy="40" rx="4.1" ry="2" transform="rotate(-96 17 40)"/>
+          <ellipse cx="19" cy="30" rx="3.9" ry="1.9" transform="rotate(-110 19 30)"/>
+          <ellipse cx="57" cy="86" rx="4.6" ry="2" transform="rotate(22 57 86)"/>
+          <ellipse cx="65" cy="80" rx="4.4" ry="2" transform="rotate(40 65 80)"/>
+          <ellipse cx="72" cy="72" rx="4.4" ry="2" transform="rotate(58 72 72)"/>
+          <ellipse cx="78" cy="62" rx="4.3" ry="2" transform="rotate(72 78 62)"/>
+          <ellipse cx="82" cy="51" rx="4.2" ry="2" transform="rotate(84 82 51)"/>
+          <ellipse cx="83" cy="40" rx="4.1" ry="2" transform="rotate(96 83 40)"/>
+          <ellipse cx="81" cy="30" rx="3.9" ry="1.9" transform="rotate(110 81 30)"/>
+        </g>
+        <g fill="#B08A3C">
+          <path d="M50 8l2.6 7.4H60l-6 4.6 2.3 7.4L50 22.9l-6.3 4.5 2.3-7.4-6-4.6h7.4z"/>
+        </g>
+      </svg>
+      <p class="eyebrow">좌담회 행복대화</p>
+      <h1>나의 <em>2026</em> 베스트!</h1>
+      <p class="sub">다섯가지 주제 중 한가지를 골라 이야기해보세요.<br><b>올해의 주인공은 바로 나!</b></p>
+      <div class="divider"><span>✦</span></div>
+    </header>
+
+    <!-- 룰렛 -->
+    <main id="wheelScreen">
+      <div class="wheel-box"><canvas id="wheel"></canvas></div>
+      <p class="hint" id="hint">룰렛을 돌려 이야기할 주제를 골라보세요</p>
+      <button class="btn gold" id="btnSpin" type="button">룰렛 돌리기</button>
+      <ul class="topics" id="topics"></ul>
+    </main>
+
+    <!-- 질문 -->
+    <main id="qScreen" hidden>
+      <div class="qcard" id="qcard">
+        <div class="qtop">
+          <svg class="trophy" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M16 6h16v4h6a2 2 0 0 1 2 2v4c0 5-3.6 8-8 8h-.6A11 11 0 0 1 26 30v4h5a2 2 0 0 1 2 2v2H15v-2a2 2 0 0 1 2-2h5v-4a11 11 0 0 1-5.4-6H16c-4.4 0-8-3-8-8v-4a2 2 0 0 1 2-2h6V6zm0 8H10v2c0 3 2 5 5 5h1v-7zm16 0v7h1c3 0 5-2 5-5v-2h-6z" fill="#C79A45"/>
+            <path d="M18 10h12v8a6 6 0 0 1-12 0v-8z" fill="#E4C377"/>
+          </svg>
+          <span class="drawn">오늘의 주제</span>
+          <span class="qcat" id="qcat">올해의 명장면</span>
+        </div>
+        <p class="qtext" id="qtext">가장 기억에 남는 순간은 언제였나요?</p>
+        <p class="qex" id="qex"></p>
+      </div>
+      <button class="btn" id="btnAgain" type="button">다시 돌리기</button>
+    </main>
+
+    <footer>
+      <button class="btn line" id="btnClosing" type="button">행복대화를 마무리하며</button>
+      <button class="btn line" id="btnBlack" type="button">화면 가리기</button>
+    </footer>
+  </div>
+</div>
+
+<!-- 마무리 카드 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-card">
+    <svg class="wreath" viewBox="0 0 100 100" aria-hidden="true">
+      <g fill="none" stroke="#B08A3C" stroke-width="1.5" stroke-linecap="round">
+        <path d="M50 90C31 88 17 73 15 53c-1.5-10 .5-19 5-27"/>
+        <path d="M50 90c19-2 33-17 35-37 1.5-10-.5-19-5-27"/>
+      </g>
+      <g fill="#C79A45">
+        <ellipse cx="43" cy="86" rx="4.6" ry="2" transform="rotate(-22 43 86)"/>
+        <ellipse cx="35" cy="80" rx="4.4" ry="2" transform="rotate(-40 35 80)"/>
+        <ellipse cx="28" cy="72" rx="4.4" ry="2" transform="rotate(-58 28 72)"/>
+        <ellipse cx="22" cy="62" rx="4.3" ry="2" transform="rotate(-72 22 62)"/>
+        <ellipse cx="18" cy="51" rx="4.2" ry="2" transform="rotate(-84 18 51)"/>
+        <ellipse cx="17" cy="40" rx="4.1" ry="2" transform="rotate(-96 17 40)"/>
+        <ellipse cx="19" cy="30" rx="3.9" ry="1.9" transform="rotate(-110 19 30)"/>
+        <ellipse cx="57" cy="86" rx="4.6" ry="2" transform="rotate(22 57 86)"/>
+        <ellipse cx="65" cy="80" rx="4.4" ry="2" transform="rotate(40 65 80)"/>
+        <ellipse cx="72" cy="72" rx="4.4" ry="2" transform="rotate(58 72 72)"/>
+        <ellipse cx="78" cy="62" rx="4.3" ry="2" transform="rotate(72 78 62)"/>
+        <ellipse cx="82" cy="51" rx="4.2" ry="2" transform="rotate(84 82 51)"/>
+        <ellipse cx="83" cy="40" rx="4.1" ry="2" transform="rotate(96 83 40)"/>
+        <ellipse cx="81" cy="30" rx="3.9" ry="1.9" transform="rotate(110 81 30)"/>
+      </g>
+      <g fill="#B08A3C">
+        <path d="M50 8l2.6 7.4H60l-6 4.6 2.3 7.4L50 22.9l-6.3 4.5 2.3-7.4-6-4.6h7.4z"/>
+      </g>
+    </svg>
+    <h2 class="modal-title" id="modalTitle">행복대화를 마무리하며</h2>
+    <p class="modal-body" id="modalBody">2026년을 끝까지 달려온 우리에게 큰 박수를 보내며, ‘창립 100주년을 향한 용약·전진의 해’를 준비해봅시다. 올해 수많은 명장면을 만들어낸 우리, 2027년에는 얼마나 더 멋진 순간이 펼쳐질지 함께 기대해주세요!</p>
+    <div><span class="badge">[법련]</span></div>
+    <button class="modal-close" id="modalClose" type="button">닫기</button>
+  </div>
+</div>
+
+<!-- 화면 가리기 -->
+<div id="blackout" role="button" tabindex="0" aria-label="화면 가리기 해제" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var TAU = Math.PI * 2;
+  var FONT = '"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo","Malgun Gothic",serif';
+
+  /* 다섯 주제 — 뽑혀도 사라지지 않고 계속 남는다 */
+  var TOPICS = [
+    { key: "명장면", cat: "올해의 명장면", color: "#4A3A76",
+      q: "가장 기억에 남는 순간은 언제였나요?",
+      ex: "엄마와 함께 떠난 여행을 잊지 못할 거예요." },
+    { key: "명대사", cat: "올해의 명대사", color: "#A8802F",
+      q: "가장 힘이 되었던 격려의 한마디 혹은 스피치가 무엇인가요?",
+      ex: "걱정 마세요. 모두가 같이 기원하고 있어요!" },
+    { key: "명콤비", cat: "올해의 명콤비", color: "#8C5A72",
+      q: "나의 성장에 가장 큰 도움을 준 사람은 누구인가요?",
+      ex: "이직한 회사의 상사 덕분에 새로운 분야를 공부할 수 있었어요." },
+    { key: "명품", cat: "올해의 명품", color: "#3F6B63",
+      q: "나에게 가장 소중했던 물건, 선물은 무엇인가요?",
+      ex: "매달 연찬에 도전했던 <법련>이 가장 소중해요!" },
+    { key: "신·행·학", cat: "올해의 신·행·학", color: "#54648F",
+      q: "올해 가장 뿌듯했던 신심 도전은 무엇인가요?",
+      ex: "나의 청년을 위해 매일 기원했어요." }
+  ];
+
+  var canvas = document.getElementById("wheel");
+  var ctx = canvas.getContext("2d");
+  var hintEl = document.getElementById("hint");
+  var topicsEl = document.getElementById("topics");
+  var wheelScreen = document.getElementById("wheelScreen");
+  var qScreen = document.getElementById("qScreen");
+  var qcard = document.getElementById("qcard");
+  var qcat = document.getElementById("qcat");
+  var qtext = document.getElementById("qtext");
+  var qex = document.getElementById("qex");
+  var btnSpin = document.getElementById("btnSpin");
+  var btnAgain = document.getElementById("btnAgain");
+  var btnClosing = document.getElementById("btnClosing");
+  var btnBlack = document.getElementById("btnBlack");
+  var modal = document.getElementById("modal");
+  var modalClose = document.getElementById("modalClose");
+  var blackout = document.getElementById("blackout");
+
+  var rotation = -TAU / TOPICS.length * 0.5;
+  var spinning = false;
+  var spinToken = 0;
+  var lastIndex = -1;
+  var current = null;
+  var onQuestion = false;
+  var S = 0, CX = 0, CY = 0, R = 0, DPR = 1;
+  var timers = [];
+
+  function later(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
+  function clearTimers() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
+  function easeOutQuart(p) { return 1 - Math.pow(1 - p, 4); }
+
+  /* ---------- size ---------- */
+  function fit() {
+    var box = canvas.parentNode;
+    var w = box.clientWidth || 280;
+    if (!w) return;
+    DPR = Math.min(window.devicePixelRatio || 1, 3);
+    canvas.width = Math.round(w * DPR);
+    canvas.height = Math.round(w * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    S = w;
+    CX = w / 2;
+    CY = w / 2;
+    R = w / 2 - Math.max(3, w * 0.022);
+    draw();
+  }
+
+  /* ---------- draw ---------- */
+  function draw() {
+    if (!S) return;
+    var n = TOPICS.length;
+    var seg = TAU / n;
+    var rimW = Math.max(6, R * 0.085);
+    var Rs = R - rimW;
+
+    ctx.clearRect(0, 0, S, S);
+
+    /* outer gold rim */
+    var rim = ctx.createLinearGradient(CX - R, CY - R, CX + R, CY + R);
+    rim.addColorStop(0, "#F6E7BC");
+    rim.addColorStop(0.22, "#D6B465");
+    rim.addColorStop(0.5, "#A9812F");
+    rim.addColorStop(0.72, "#E6CB88");
+    rim.addColorStop(1, "#BD9840");
+    ctx.beginPath();
+    ctx.arc(CX, CY, R, 0, TAU);
+    ctx.fillStyle = rim;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(CX, CY, R - rimW * 0.5, 0, TAU);
+    ctx.strokeStyle = "rgba(255,252,235,.55)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    /* segments */
+    ctx.save();
+    ctx.translate(CX, CY);
+    ctx.rotate(rotation);
+    for (var i = 0; i < n; i++) {
+      var a0 = -Math.PI / 2 + seg * i;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, Rs, a0, a0 + seg);
+      ctx.closePath();
+      ctx.fillStyle = TOPICS[i].color;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,250,235,.75)";
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    /* soft sheen */
+    var sheen = ctx.createRadialGradient(CX - R * 0.32, CY - R * 0.4, R * 0.05, CX, CY, Rs);
+    sheen.addColorStop(0, "rgba(255,255,255,.26)");
+    sheen.addColorStop(0.55, "rgba(255,255,255,.03)");
+    sheen.addColorStop(1, "rgba(24,14,40,.16)");
+    ctx.beginPath();
+    ctx.arc(CX, CY, Rs, 0, TAU);
+    ctx.fillStyle = sheen;
+    ctx.fill();
+
+    /* labels */
+    var fs = Math.max(11, Math.min(Rs * 0.19, S * 0.075));
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (var j = 0; j < n; j++) {
+      var label = TOPICS[j].key;
+      var size = fs;
+      ctx.font = "700 " + size + "px " + FONT;
+      var tw = ctx.measureText(label).width;
+      var maxW = Rs * seg * 0.92;
+      if (tw > maxW) {
+        size = Math.max(9, Math.floor(size * maxW / tw));
+        ctx.font = "700 " + size + "px " + FONT;
+      }
+      var mid = -Math.PI / 2 + seg * (j + 0.5) + rotation;
+      var lx = CX + Math.cos(mid) * Rs * 0.63;
+      var ly = CY + Math.sin(mid) * Rs * 0.63;
+      ctx.save();
+      ctx.shadowColor = "rgba(20,10,30,.32)";
+      ctx.shadowBlur = Math.max(2, R * 0.025);
+      ctx.shadowOffsetY = 1;
+      ctx.fillStyle = "#FFFBF0";
+      ctx.fillText(label, lx, ly);
+      ctx.restore();
+    }
+
+    /* hub */
+    var hub = R * 0.2;
+    ctx.beginPath();
+    ctx.arc(CX, CY, hub, 0, TAU);
+    ctx.fillStyle = "#FFFDF3";
+    ctx.fill();
+    ctx.lineWidth = Math.max(2, R * 0.02);
+    ctx.strokeStyle = "#C7A04C";
+    ctx.stroke();
+    ctx.font = "700 " + Math.round(hub * 0.56) + "px " + FONT;
+    ctx.fillStyle = "#4B3A72";
+    ctx.fillText("2026", CX, CY + hub * 0.04);
+
+    /* pointer at top */
+    var tipY = CY - R + rimW * 0.15;
+    var pw = Math.max(7, R * 0.072);
+    var ph = Math.max(13, R * 0.13);
+    ctx.save();
+    ctx.shadowColor = "rgba(40,24,0,.4)";
+    ctx.shadowBlur = 6;
+    ctx.shadowOffsetY = 2;
+    ctx.beginPath();
+    ctx.moveTo(CX, tipY + ph * 0.55);
+    ctx.lineTo(CX - pw, tipY - ph * 0.45);
+    ctx.quadraticCurveTo(CX, tipY - ph * 0.75, CX + pw, tipY - ph * 0.45);
+    ctx.closePath();
+    var pg = ctx.createLinearGradient(0, tipY - ph, 0, tipY + ph);
+    pg.addColorStop(0, "#FDF3D2");
+    pg.addColorStop(0.5, "#DDBB6A");
+    pg.addColorStop(1, "#9E7623");
+    ctx.fillStyle = pg;
+    ctx.fill();
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = "#7C5A15";
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* ---------- topics list ---------- */
+  function renderTopics() {
+    topicsEl.innerHTML = "";
+    for (var i = 0; i < TOPICS.length; i++) {
+      var li = document.createElement("li");
+      var dot = document.createElement("i");
+      dot.style.background = TOPICS[i].color;
+      li.appendChild(dot);
+      li.appendChild(document.createTextNode(TOPICS[i].key));
+      if (current === TOPICS[i]) li.className = "on";
+      topicsEl.appendChild(li);
+    }
+  }
+
+  /* ---------- screens ---------- */
+  function showWheel() {
+    onQuestion = false;
+    window.scrollTo(0, 0);
+    qScreen.hidden = true;
+    wheelScreen.hidden = false;
+    current = null;
+    renderTopics();
+    requestAnimationFrame(function () { fit(); draw(); });
+  }
+
+  function showQuestion(item) {
+    onQuestion = true;
+    qcat.textContent = item.cat;
+    qtext.textContent = item.q;
+    qex.textContent = "";
+    var lab = document.createElement("span");
+    lab.className = "lab";
+    lab.textContent = "예시";
+    qex.appendChild(lab);
+    qex.appendChild(document.createTextNode(" “" + item.ex + "”"));
+    qcard.classList.remove("rolling", "settle");
+    void qcard.offsetWidth;
+    qcard.classList.add("settle");
+    current = item;
+    renderTopics();
+    wheelScreen.hidden = true;
+    qScreen.hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- spin ---------- */
+  function pickIndex() {
+    var n = TOPICS.length;
+    var idx = Math.floor(Math.random() * n);
+    if (idx === lastIndex && n > 1) {
+      idx = (idx + 1 + Math.floor(Math.random() * (n - 1))) % n;
+    }
+    lastIndex = idx;
+    return idx;
+  }
+
+  function spin() {
+    if (spinning || onQuestion) return;
+    spinning = true;
+    var token = ++spinToken;
+    var idx = pickIndex();
+    var n = TOPICS.length;
+    var seg = TAU / n;
+    var desired = -(seg * (idx + 0.5));
+    var turns = 5 + Math.floor(Math.random() * 2);
+    var from = rotation;
+    var d = ((desired - from) % TAU + TAU) % TAU;
+    var target = from + turns * TAU + d;
+    var dur = 3400;
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+
+    btnSpin.disabled = true;
+    btnSpin.textContent = "룰렛이 도는 중…";
+    hintEl.classList.remove("win");
+    hintEl.textContent = "두구두구…";
+
+    function frame(now) {
+      if (token !== spinToken) return;
+      var p = Math.min(1, (now - t0) / dur);
+      rotation = from + (target - from) * easeOutQuart(p);
+      draw();
+      if (p < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        rotation = target % TAU;
+        rotation = ((rotation % TAU) + TAU) % TAU;
+        draw();
+        canvas.classList.remove("pop");
+        void canvas.offsetWidth;
+        canvas.classList.add("pop");
+        hintEl.classList.add("win");
+        hintEl.textContent = "🎉 " + TOPICS[idx].cat + " 주제가 뽑혔어요!";
+        spinning = false;
+        later(function () {
+          if (token !== spinToken) return;
+          resetSpinButton();
+          showQuestion(TOPICS[idx]);
+        }, 900);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function resetSpinButton() {
+    btnSpin.disabled = false;
+    btnSpin.textContent = "룰렛 돌리기";
+    hintEl.classList.remove("win");
+    hintEl.textContent = "룰렛을 돌려 이야기할 주제를 골라보세요";
+  }
+
+  function again() {
+    spinToken++;
+    clearTimers();
+    spinning = false;
+    resetSpinButton();
+    showWheel();
+  }
+
+  /* ---------- modal ---------- */
+  function openModal() {
+    modal.hidden = false;
+    if (modalClose && modalClose.focus) { try { modalClose.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function closeModal() { modal.hidden = true; }
+
+  /* ---------- blackout ---------- */
+  function hideScreen() {
+    blackout.hidden = false;
+  }
+  function restoreScreen() {
+    blackout.hidden = true;
+  }
+
+  /* ---------- events ---------- */
+  btnSpin.addEventListener("click", spin);
+  btnAgain.addEventListener("click", again);
+  btnClosing.addEventListener("click", openModal);
+  modalClose.addEventListener("click", closeModal);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+  btnBlack.addEventListener("click", function (e) { e.preventDefault(); hideScreen(); });
+  blackout.addEventListener("click", restoreScreen);
+  blackout.addEventListener("touchstart", function (e) { e.preventDefault(); restoreScreen(); }, { passive: false });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (!blackout.hidden) restoreScreen();
+      else if (!modal.hidden) closeModal();
+    } else if (e.key === "Enter" || e.key === " ") {
+      if (!blackout.hidden) { e.preventDefault(); restoreScreen(); }
+    }
+  });
+  window.addEventListener("resize", function () { if (!onQuestion) fit(); });
+  window.addEventListener("orientationchange", function () { setTimeout(function () { if (!onQuestion) fit(); }, 180); });
+
+  /* ---------- test hook ---------- */
+  window.__happyTalk = {
+    topics: function () {
+      return TOPICS.map(function (t) {
+        return { cat: t.cat, q: t.q, ex: t.ex, color: t.color };
+      });
+    },
+    count: function () { return TOPICS.length; },
+    state: function () {
+      return {
+        onQuestion: onQuestion,
+        spinning: spinning,
+        current: current ? current.cat : null,
+        question: current ? current.q : null,
+        example: current ? current.ex : null,
+        questionText: onQuestion ? qtext.textContent : null,
+        exampleText: onQuestion ? qex.textContent : null,
+        modalOpen: !modal.hidden,
+        blackout: !blackout.hidden,
+        bodyBg: getComputedStyle(blackout).backgroundColor,
+        topicsChips: topicsEl.children.length,
+        lastIndex: lastIndex
+      };
+    },
+    spin: spin,
+    again: again,
+    openClosing: openModal,
+    closeClosing: closeModal,
+    hideScreen: hideScreen,
+    restoreScreen: restoreScreen
+  };
+
+  renderTopics();
+  fit();
+  setTimeout(fit, 80);
+  window.addEventListener("load", fit);
+})();
+</script>
+</body>
+</html>
