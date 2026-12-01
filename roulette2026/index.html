@@ -771,6 +771,8 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
   var HLS_SRC = "https://viheztkp7855.edge.naverncp.com/hls/wAHxuWmFD32ry59O0j-gRA__/STUDY/04_79_20261125.mp4/index.m3u8";
   var hls = null;
   var videoState = "idle";   /* idle | loading | ready | failed */
+  var videoEngine = "auto";  /* auto | native | hlsjs */
+  var hlsFallbackTried = false;
   var wantPlay = false;
   var netRetry = 0, medRetry = 0;
 
@@ -803,7 +805,31 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
     failVideo("영상을 재생하지 못했어요. 잠시 뒤 다시 눌러 주세요.");
   }
 
-  function ensureVideo(force) {
+  function nativeHlsOk() {
+    return !!(player.canPlayType && player.canPlayType("application/vnd.apple.mpegurl"));
+  }
+
+  function startNative() {
+    player.src = HLS_SRC;
+    player.load();
+    videoState = "ready";
+    setNote("");
+  }
+
+  function startHlsjs() {
+    hls = new window.Hls({ enableWorker: true, backBufferLength: 60 });
+    hls.on(window.Hls.Events.MANIFEST_PARSED, function () {
+      videoState = "ready";
+      setNote("");
+      kick();
+    });
+    hls.on(window.Hls.Events.ERROR, onHlsError);
+    hls.loadSource(HLS_SRC);
+    hls.attachMedia(player);
+  }
+
+  function ensureVideo(force, engine) {
+    if (engine) videoEngine = engine;
     if (force && hls) { try { hls.destroy(); } catch (e) {} hls = null; }
     if (!force && (videoState === "loading" || videoState === "ready")) return;
     videoState = "loading";
@@ -815,26 +841,11 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
       try { player.removeAttribute("src"); player.load(); } catch (e) {}
     }
 
-    if (player.canPlayType && player.canPlayType("application/vnd.apple.mpegurl")) {
-      player.src = HLS_SRC;
-      player.load();
-      videoState = "ready";
-      setNote("");
-      return;
-    }
+    var canHlsjs = !!(window.Hls && window.Hls.isSupported());
 
-    if (window.Hls && window.Hls.isSupported()) {
-      hls = new window.Hls({ enableWorker: true, backBufferLength: 60 });
-      hls.on(window.Hls.Events.MANIFEST_PARSED, function () {
-        videoState = "ready";
-        setNote("");
-        kick();
-      });
-      hls.on(window.Hls.Events.ERROR, onHlsError);
-      hls.loadSource(HLS_SRC);
-      hls.attachMedia(player);
-      return;
-    }
+    if (videoEngine === "hlsjs" && canHlsjs) { startHlsjs(); return; }
+    if (videoEngine === "native" || (videoEngine === "auto" && nativeHlsOk())) { startNative(); return; }
+    if (canHlsjs) { startHlsjs(); return; }
 
     failVideo("이 브라우저에서는 이 영상을 재생할 수 없어요.");
   }
@@ -872,7 +883,15 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
     playOverlay.hidden = false;
   });
   player.addEventListener("error", function () {
-    if (!hls && videoState === "ready") failVideo("영상을 재생하지 못했어요. 다시 시도해 주세요.");
+    if (hls || videoState !== "ready") return;
+    if (!hlsFallbackTried && videoEngine !== "hlsjs" && window.Hls && window.Hls.isSupported()) {
+      hlsFallbackTried = true;
+      setNote("다른 방식으로 영상을 불러오는 중…");
+      ensureVideo(true, "hlsjs");
+      kick();
+      return;
+    }
+    failVideo("영상을 재생하지 못했어요. 다시 시도해 주세요.");
   });
 
   function showWheel() {
@@ -1055,9 +1074,11 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
     toWheel: showWheel,
     play: playVideo,
     screen: function () { return screen; },
+    forceHls: function () { ensureVideo(true, "hlsjs"); kick(); },
     videoState: function () {
       return {
         state: videoState,
+        engine: videoEngine,
         usingHlsJs: !!hls,
         paused: player.paused,
         currentTime: Math.round(player.currentTime * 10) / 10,
