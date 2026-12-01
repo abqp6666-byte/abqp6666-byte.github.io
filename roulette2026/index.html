@@ -106,7 +106,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:9px;flex:1 1 auto
 main[hidden]{display:none;}
 .wheel-box{
   position:relative;flex:0 0 auto;
-  width:min(78vw,37vh,310px);aspect-ratio:1/1;
+  width:min(84vw,40vh,340px);aspect-ratio:1/1;
   display:flex;align-items:center;justify-content:center;
   filter:drop-shadow(0 10px 18px rgba(74,56,32,.16));
 }
@@ -149,12 +149,12 @@ canvas.pop{animation:pop .55s cubic-bezier(.2,1.2,.35,1);}
 /* ---------- topics ---------- */
 .topics{
   list-style:none;margin:1px 0 0;padding:0;
-  display:flex;flex-wrap:wrap;justify-content:center;gap:5px 6px;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:4px 5px;
   width:100%;
 }
 .topics li{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:3px 9px 3px 7px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 8px 3px 6px;border-radius:999px;
   background:rgba(255,255,255,.72);
   border:1px solid rgba(176,138,60,.26);
   font-size:clamp(10px,2.85vw,11.5px);font-weight:800;color:var(--purple);
@@ -351,15 +351,22 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
 }
 #blackout[hidden]{display:none;}
 
+@media (max-height:720px){
+  .wheel-box{width:min(82vw,37vh,310px);}
+  .sheet{gap:8px;}
+}
 @media (max-height:680px){
   .wreath{width:34px;height:34px;}
   .sub{display:none;}
-  .wheel-box{width:min(66vw,33vh,260px);}
+  .wheel-box{width:min(82vw,40vh,300px);}
   .sheet{padding:12px 12px 10px;gap:8px;}
 }
-@media (max-height:560px){
+@media (max-height:620px){
   .topics{display:none;}
-  .wheel-box{width:min(54vw,34vh,236px);}
+  .wheel-box{width:min(86vw,44vh,290px);}
+}
+@media (max-height:560px){
+  .wheel-box{width:min(76vw,46vh,270px);}
 }
 @media (max-width:362px){
   footer .btn.line{font-size:11.5px;letter-spacing:-.035em;padding:0 4px;white-space:nowrap;}
@@ -489,17 +496,27 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
   var TAU = Math.PI * 2;
   var FONT = '"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo","Malgun Gothic",serif';
 
-  /* 다섯 주제 — 뽑혀도 사라지지 않고 계속 남는다 */
+  /* 열 주제 — 뽑혀도 사라지지 않고 계속 남는다 */
   var TOPICS = [
-    { key: "숙명전환", cat: "올해의 숙명전환", color: "#4A3A76",
+    { key: "명장면", cat: "올해의 명장면", color: "#4A3A76",
+      q: "가장 기억에 남는 순간은 언제였나요?" },
+    { key: "명대사", cat: "올해의 명대사", color: "#A8802F",
+      q: "가장 힘이 되었던 격려의 한마디 혹은 스피치가 무엇인가요?" },
+    { key: "명콤비", cat: "올해의 명콤비", color: "#8C5A72",
+      q: "나의 성장에 가장 큰 도움을 준 사람은 누구인가요?" },
+    { key: "명품", cat: "올해의 명품", color: "#3F6B63",
+      q: "나에게 가장 소중했던 물건, 선물은 무엇인가요?" },
+    { key: "신·행·학", cat: "올해의 신·행·학", color: "#54648F",
+      q: "올해 가장 뿌듯했던 신심 도전은 무엇인가요?" },
+    { key: "숙명전환", cat: "올해의 숙명전환", color: "#7A5230",
       q: "신심 하기 전과 후 바뀐 나의 모습은?" },
-    { key: "2027년의 서원", cat: "2027년의 서원", color: "#A8802F",
+    { key: "2027년의 서원", cat: "2027년의 서원", color: "#5B7A55",
       q: "2027년에 꼭 이루고 싶은 것은?" },
-    { key: "함께하는 기원", cat: "함께하는 기원", color: "#8C5A72",
+    { key: "함께하는 기원", cat: "함께하는 기원", color: "#8C4A5E",
       q: "행복을 위해 기원해 주고 싶은 사람은?" },
-    { key: "행복했던 순간", cat: "행복했던 순간", color: "#3F6B63",
+    { key: "행복했던 순간", cat: "행복했던 순간", color: "#365A78",
       q: "올 한 해 가장 행복했던 순간은?" },
-    { key: "청년부에게 한마디", cat: "청년부에게 한마디", color: "#54648F",
+    { key: "청년부에게 한마디", cat: "청년부에게 한마디", color: "#6F5B9C",
       q: "나의 청년부에게 칭찬 한마디!" }
   ];
 
@@ -560,40 +577,57 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
     draw();
   }
 
-  /* ---------- label layout: 원판 조각 안에 맞추기 ---------- */
+  /* ---------- label layout: 10조각(36°)에도 조각 밖으로 안 나가게 방사형 배치 ---------- */
   var _layCache = null, _layKey = "";
-  function twoLines(label) {
+
+  function labelOptions(label) {
+    var out = [[label]];
     var p = label.split(" ");
-    if (p.length !== 2 || p[0].length < 2 || p[1].length < 2) return null;
-    return p;
-  }
-  function fitSize(lines, base, d, limitR) {
-    for (var sz = Math.floor(base); sz >= 9; sz--) {
-      ctx.font = "700 " + sz + "px " + FONT;
-      var mw = 0;
-      for (var k = 0; k < lines.length; k++) mw = Math.max(mw, ctx.measureText(lines[k]).width);
-      var h = lines.length * sz * 1.14;
-      var half = Math.sqrt(Math.max(0, limitR * limitR - (h / 2) * (h / 2)));
-      if (mw <= 2 * (half - d)) return { lines: lines, size: sz, w: mw, h: h };
-    }
-    return null;
-  }
-  function layoutLabels(Rs, base) {
-    var key = Math.round(S) + "|" + TOPICS.length + "|" + TOPICS[0].key;
-    if (_layCache && _layKey === key) return _layCache;
-    var d = Rs * 0.63, limitR = Rs * 0.97, out = [];
-    for (var i = 0; i < TOPICS.length; i++) {
-      var label = TOPICS[i].key;
-      var one = fitSize([label], base, d, limitR);
-      var two = twoLines(label);
-      var twoFit = two ? fitSize(two, base, d, limitR) : null;
-      var pick = one;
-      if (twoFit && (!one || twoFit.size > one.size)) pick = twoFit;
-      if (!pick) pick = { lines: [label], size: 9, w: 0, h: 9 * 1.14 };
-      out.push(pick);
-    }
-    _layCache = out; _layKey = key;
+    if (p.length === 2 && p[0].length >= 2 && p[1].length >= 2) out.push(p);
     return out;
+  }
+
+  function radialFit(lines, size, seg, rOut, rMin, cache) {
+    var ck = size + "|" + lines.join("/");
+    if (cache[ck] !== undefined) return cache[ck];
+    ctx.font = "700 " + size + "px " + FONT;
+    var w = 0;
+    for (var k = 0; k < lines.length; k++) w = Math.max(w, ctx.measureText(lines[k]).width);
+    var th = lines.length * size * 1.06;          /* 조각 폭(접선) 방향 두께 */
+    var rIn = rOut - w;
+    var ok = (rIn >= rMin) && (th / 2 <= rIn * Math.sin(seg / 2) * 0.92);
+    var res = ok ? { lines: lines, size: size, w: w } : null;
+    cache[ck] = res;
+    return res;
+  }
+
+  function layoutLabels(Rs, base) {
+    var n = TOPICS.length, seg = TAU / n;
+    var key = Math.round(S) + "|" + n + "|" + TOPICS[0].key;
+    if (_layCache && _layKey === key) return _layCache;
+    var rOut = Rs * 0.93, rMin = Rs * 0.28, cache = {};
+    var best = null;
+    for (var sz = Math.floor(base); sz >= 8 && !best; sz--) {
+      var cand = [], ok = true;
+      for (var i = 0; i < n && ok; i++) {
+        var opts = labelOptions(TOPICS[i].key), pick = null;
+        for (var o = 0; o < opts.length; o++) {
+          var f = radialFit(opts[o], sz, seg, rOut, rMin, cache);
+          if (f) { pick = f; break; }
+        }
+        if (pick) cand.push(pick); else ok = false;
+      }
+      if (ok) best = cand;
+    }
+    if (!best) {
+      best = [];
+      for (var m = 0; m < n; m++) {
+        var ln = labelOptions(TOPICS[m].key);
+        best.push({ lines: ln[ln.length - 1], size: 8, w: 0 });
+      }
+    }
+    _layCache = best; _layKey = key;
+    return best;
   }
 
   /* ---------- draw ---------- */
@@ -652,25 +686,28 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
     ctx.fillStyle = sheen;
     ctx.fill();
 
-    /* labels — 조각 안에 들어가도록 자동 축소, 길면 두 줄 */
-    var fs = Math.max(11, Math.min(Rs * 0.19, S * 0.075));
+    /* labels — 조각 중심선을 따라 방사형으로, 뒤집히지 않게 배치 */
+    var fs = Math.max(11, Math.min(Rs * 0.14, 17));
     var lays = layoutLabels(Rs, fs);
-    ctx.textAlign = "center";
     ctx.textBaseline = "middle";
+    var rOut = Rs * 0.93;
     for (var j = 0; j < n; j++) {
       var lay = lays[j];
       var mid = -Math.PI / 2 + seg * (j + 0.5) + rotation;
-      var lx = CX + Math.cos(mid) * Rs * 0.63;
-      var ly = CY + Math.sin(mid) * Rs * 0.63;
-      var lh = lay.size * 1.14;
+      var upright = Math.cos(mid) >= 0;
+      var lh = lay.size * 1.06;
       ctx.save();
+      ctx.translate(CX, CY);
+      ctx.rotate(upright ? mid : mid + Math.PI);
+      ctx.textAlign = upright ? "right" : "left";
       ctx.shadowColor = "rgba(20,10,30,.28)";
       ctx.shadowBlur = Math.max(1.5, R * 0.016);
       ctx.shadowOffsetY = 1;
       ctx.fillStyle = "#FFFBF0";
       ctx.font = "700 " + lay.size + "px " + FONT;
       for (var k = 0; k < lay.lines.length; k++) {
-        ctx.fillText(lay.lines[k], lx, ly + (k - (lay.lines.length - 1) / 2) * lh);
+        ctx.fillText(lay.lines[k], upright ? rOut : -rOut,
+                     (k - (lay.lines.length - 1) / 2) * lh);
       }
       ctx.restore();
     }
@@ -684,6 +721,8 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
     ctx.lineWidth = Math.max(2, R * 0.02);
     ctx.strokeStyle = "#C7A04C";
     ctx.stroke();
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
     ctx.font = "700 " + Math.round(hub * 0.56) + "px " + FONT;
     ctx.fillStyle = "#4B3A72";
     ctx.fillText("2026", CX, CY + hub * 0.04);
@@ -732,7 +771,7 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
   var HEADS = {
     home: { t: "2026년 12월 좌담회", s: "영상 강의와 행복대화 룰렛,<br>편한 순서로 시작해보세요." },
     video: { t: "방편품 <em>자아게</em> 강의", s: "제10편 · 이 화면에서 바로 재생됩니다." },
-    wheel: { t: "나의 <em>2026</em> 베스트!", s: "다섯가지 주제 중 한가지를 골라 이야기해보세요.<br><b>올해의 주인공은 바로 나!</b>" },
+    wheel: { t: "나의 <em>2026</em> 베스트!", s: "열가지 주제 중 한가지를 골라 이야기해보세요.<br><b>올해의 주인공은 바로 나!</b>" },
     question: { t: "나의 <em>2026</em> 베스트!", s: "<b>올해의 주인공은 바로 나!</b><br>마음껏 이야기해보세요." }
   };
 
