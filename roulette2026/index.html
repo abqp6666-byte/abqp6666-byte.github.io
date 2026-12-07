@@ -162,6 +162,13 @@ canvas.pop{animation:pop .55s cubic-bezier(.2,1.2,.35,1);}
 }
 .topics li i{width:6px;height:6px;border-radius:50%;display:block;flex:0 0 auto;background:var(--dot,#4B3A72);}
 .topics li.on{background:linear-gradient(180deg,#FFF7E0,#F7E6BC);border-color:var(--gold);color:var(--gold-deep);box-shadow:0 2px 6px rgba(176,138,60,.22);}
+/* 주제 칩을 눌러 바로 질문 보기 */
+.topics li{cursor:pointer;}
+.topics li:active{transform:scale(.95);}
+.topics li:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+@media (hover:hover){
+  .topics li:hover:not(.on){background:rgba(255,250,236,.96);border-color:rgba(176,138,60,.55);box-shadow:0 2px 6px rgba(176,138,60,.16);}
+}
 
 /* ---------- question card ---------- */
 #qScreen{gap:10px;justify-content:center;}
@@ -761,9 +768,32 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
       dot.style.background = TOPICS[i].color;
       li.appendChild(dot);
       li.appendChild(document.createTextNode(TOPICS[i].key));
+      li.setAttribute("role", "button");
+      li.setAttribute("tabindex", "0");
+      li.setAttribute("aria-label", TOPICS[i].cat + " 질문 보기");
+      li.addEventListener("click", pickHandler(i));
+      li.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+        e.preventDefault();
+        this.click();
+      });
       if (current === TOPICS[i]) li.className = "on";
       topicsEl.appendChild(li);
     }
+  }
+
+  function pickHandler(i) {
+    return function () { pickTopic(i); };
+  }
+
+  /* 주제 칩을 눌렀을 때 그 주제의 질문 화면으로 바로 이동 */
+  function pickTopic(i) {
+    if (spinning || !TOPICS[i]) return;
+    spinToken++;
+    clearTimers();
+    resetSpinButton();
+    lastIndex = i;
+    showQuestion(TOPICS[i]);
   }
 
   /* ---------- screens ---------- */
@@ -1093,6 +1123,7 @@ footer .btn{flex:1 1 0;max-width:none;min-height:42px;}
       return TOPICS[i] ? TOPICS[i].key : null;
     },
     spin: spin,
+    pickTopic: pickTopic,
     again: again,
     home: goHome,
     toVideo: showVideo,
